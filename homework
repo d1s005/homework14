@@ -1,0 +1,75 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Pet {
+protected:
+    string m_name;
+    string m_breed;
+    string m_sound;
+public:
+    Pet(const string& name, const string& breed) : m_name(name), m_breed(breed) {}
+    virtual ~Pet() = default;
+
+    virtual string Type() { return "Breed: " + m_breed; }
+    virtual string Show() { return "Name: " + m_name; }
+    virtual string Sound() { return m_sound; }
+
+    void setSound(const string& sound) { m_sound = sound; }
+};
+
+class Dog : public Pet {
+public:
+    Dog(const string& name, const string& breed) : Pet(name, breed) {}
+};
+
+class Cat : public Pet {
+public:
+    Cat(const string& name, const string& breed) : Pet(name, breed) {}
+};
+
+class Parrot : public Pet {
+public:
+    Parrot(const string& name, const string& breed) : Pet(name, breed) {}
+};
+
+class Hamster : public Pet {
+public:
+    Hamster(const string& name, const string& breed) : Pet(name, breed) {}
+};
+
+int main() {
+    string sound;
+
+    Dog d("Borsh", "Bulldog");
+    Cat c("Murk", "Siamese");
+    Parrot p("Pavlik", "African Grey");
+    Hamster h("Pushka", "Syrian");
+
+    cout << "Enter dog sound: ";
+    getline(cin, sound);
+    d.setSound(sound);
+
+    cout << "Enter cat sound: ";
+    getline(cin, sound);
+    c.setSound(sound);
+
+    cout << "Enter parrot sound: ";
+    getline(cin, sound);
+    p.setSound(sound);
+
+    cout << "Enter hamster sound: ";
+    getline(cin, sound);
+    h.setSound(sound);
+
+    Pet* animals[4] = { &d, &c, &p, &h };
+
+    for (int i = 0; i < 4; ++i) {
+        cout << animals[i]->Type() << endl;
+        cout << animals[i]->Show() << endl;
+        cout << animals[i]->Sound() << endl;
+        cout << "-----------------\n";
+    }
+
+    return 0;
+}
